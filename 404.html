@@ -49,6 +49,12 @@
   </div>
   <noscript>Hãy bật JavaScript để dùng Dấu Chân. Please enable JavaScript to use Footprint.</noscript>
   <script>
+    // Chrome / Edge / Android: keep the "install app" prompt so the app can offer it later.
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__dcInstallPrompt = e;
+    });
+    window.addEventListener('appinstalled', function () { window.__dcInstallPrompt = null; });
     // Hide the splash as soon as Flutter draws its first frame.
     window.addEventListener('flutter-first-frame', function () {
       var s = document.getElementById('splash');
